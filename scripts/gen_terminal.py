@@ -1,5 +1,5 @@
-# Uso: python scripts/gen_terminal.py > assets/terminal.svg
-"""Gera assets/terminal.svg: um terminal animado (SMIL, em loop) para o README."""
+# Usage: python scripts/gen_terminal.py > assets/terminal.svg
+"""Generates assets/terminal.svg: an animated terminal (SMIL, looping) for the README."""
 import sys
 from html import escape
 
@@ -18,12 +18,12 @@ PROMPT_LEN = sum(len(t) for t, _ in PROMPT)
 # (tipo, conteúdo). "cmd" é digitado; "out" aparece de uma vez.
 SCRIPT = [
     ("cmd", "whoami"),
-    ("out", [("Lucas de Oliveira Lima", FG), ("  //  Engenheiro de Software & Segurança Ofensiva", MUTED)]),
+    ("out", [("Lucas de Oliveira Lima", FG), ("  //  Software Engineer & Offensive Security", MUTED)]),
     ("gap", None),
-    ("cmd", "cat sobre.txt"),
-    ("out", [("› ", LIME), ("Ex-Cabo do Exército Brasileiro: liderança e trabalho em equipe", FG)]),
-    ("out", [("› ", LIME), ("Engenharia de Software @ Unicesumar  ·  Maringá, PR", FG)]),
-    ("out", [("› ", LIME), ("Encontro a falha, escrevo a correção e ensino o time a evitá-la", FG)]),
+    ("cmd", "cat about.txt"),
+    ("out", [("› ", LIME), ("Former Corporal, Brazilian Army: leadership and teamwork", FG)]),
+    ("out", [("› ", LIME), ("B.Sc. Software Engineering @ Unicesumar  ·  Brazil", FG)]),
+    ("out", [("› ", LIME), ("I find the flaw, write the fix and teach the team to avoid it", FG)]),
     ("gap", None),
     ("cmd", "nmap -sV --top-skills lucas"),
     ("out", [("PORT        STATE  SERVICE", MUTED)]),
@@ -31,7 +31,7 @@ SCRIPT = [
     ("out", [("4444/tcp    ", FG), ("open   ", LIME), ("red-team", FG)]),
     ("out", [("8080/tcp    ", FG), ("open   ", LIME), ("appsec-devsecops", FG)]),
     ("out", [("3000/tcp    ", FG), ("open   ", LIME), ("full-stack-dev", FG)]),
-    ("out", [("11434/tcp   ", FG), ("open   ", LIME), ("ia-local-automacao", FG)]),
+    ("out", [("11434/tcp   ", FG), ("open   ", LIME), ("local-ai-automation", FG)]),
     ("gap", None),
 ]
 
@@ -112,7 +112,7 @@ for i, (kind, y, start, end, content) in enumerate(events):
             f'dur="1s" repeatCount="indefinite"/></rect>'
         )
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal: whoami — Lucas de Oliveira Lima, Engenheiro de Software e Segurança Ofensiva">
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal: whoami — Lucas de Oliveira Lima, Software Engineer and Offensive Security">
 <style>
   text {{ font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace; font-size: {FS}px; white-space: pre; }}
 </style>
